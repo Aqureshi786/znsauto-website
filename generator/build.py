@@ -2,7 +2,7 @@ import json,sys,html,pathlib,datetime,qrcode
 OUT=pathlib.Path(sys.argv[1]); APP=sys.argv[2].rstrip('/'); SITE='https://znsauto.com'
 N='Z N S Auto Repairing LLC'; TEL='tel:+97145656967'; PH='971 4 5656967'
 ADDR='Street 8, Al Quoz Industrial Area 4, Dubai, UAE'
-MAP='https://maps.app.goo.gl/4oE62gK7r7ukDNw28'
+MAP='https://www.google.com/maps?cid=8366764388778373385'
 TITLE='Car Repair & Service in Al Quoz, Dubai | '+N
 DESC='Car repair garage in Al Quoz, Dubai: service, diagnostics, A/C, brakes, tyres, engine, body and paint for every make. Mobile workshop too. Book online.'
 e=html.escape
@@ -17,7 +17,7 @@ C2=['Every vehicle on the account and where it is right now','Jobs in the worksh
 ld={'@context':'https://schema.org','@graph':[
  {'@type':'AutoRepair','@id':SITE+'/#garage','name':N,'url':SITE+'/','telephone':'+97145656967','image':APP+'/static/site/hero.jpg','description':DESC,
   'address':{'@type':'PostalAddress','streetAddress':'Street 8, Al Quoz Industrial Area 4','addressLocality':'Dubai','addressCountry':'AE'},
-  'geo':{'@type':'GeoCoordinates','latitude':25.1131499,'longitude':55.2229984},'hasMap':MAP,'areaServed':{'@type':'City','name':'Dubai'},
+  'geo':{'@type':'GeoCoordinates','latitude':25.1071462,'longitude':55.2320431},'hasMap':MAP,'areaServed':{'@type':'City','name':'Dubai'},
   'openingHoursSpecification':[{'@type':'OpeningHoursSpecification','dayOfWeek':['Saturday','Sunday','Monday','Tuesday','Wednesday','Thursday'],'opens':'08:00','closes':'20:00'},{'@type':'OpeningHoursSpecification','dayOfWeek':'Friday','opens':'14:00','closes':'20:00'}],
   'hasOfferCatalog':{'@type':'OfferCatalog','name':'Car repair and service','itemListElement':[{'@type':'Offer','itemOffered':{'@type':'Service','name':t,'description':d}} for _,t,d in S]},
   'potentialAction':{'@type':'ReserveAction','target':APP+'/book'}},
@@ -48,9 +48,9 @@ body+=sec('why',head('Why choose us','No surprises, ever')+'<div class="grid g3"
 body+=sec('how',head('How it works','Four simple steps')+'<div class="grid g4">'+''.join(f'<div class="card step"><div class="num">{n}</div><h3>{t}</h3><p>{d}</p></div>' for n,(t,d) in enumerate(H,1))+'</div>')
 body+=sec('faq',head('Questions','Good to know')+''.join(f'<details{" open" if n==0 else ""}><summary>{e(q)}</summary><p>{e(a)}</p></details>' for n,(q,a) in enumerate(Q)))
 body+=sec('contact',head('Come in','Visit or call us')+f'''<div class="contact"><div class="cbox"><dl><dt>Address</dt><dd>{ADDR}</dd><dt>Phone</dt><dd><a href="{TEL}">{PH}</a></dd><dt>Hours</dt><dd>Saturday to Thursday 8:00 – 20:00<br>Friday 14:00 – 20:00</dd></dl>
-<div class="maploc"><iframe class="mapframe" src="https://www.google.com/maps/embed?origin=mfe&amp;pb=!1m3!2m1!1s25.1131499,55.2229984!6i16" title="Where we are on the map" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+<div class="maploc"><iframe class="mapframe" src="https://www.google.com/maps/embed?origin=mfe&amp;pb=!1m3!2m1!1s25.1071462,55.2320431!6i16" title="Where we are on the map" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
 <div class="qrbox"><img src="/img/qr.png" alt="QR code for our location on Google Maps" width="150" height="150" loading="lazy"><div class="qrtxt"><b>Scan for the location</b><span>Point your phone camera at the code — Google Maps opens with our pin.</span></div></div></div>
-<div class="btnrow top"><a class="btn ghost" href="{MAP}" target="_blank" rel="noopener">📍 Open in Google Maps</a><a class="btn ghost" href="https://www.google.com/maps/dir/?api=1&amp;destination=25.1131499,55.2229984" target="_blank" rel="noopener">🧭 Directions</a></div></div>
+<div class="btnrow top"><a class="btn ghost" href="{MAP}" target="_blank" rel="noopener">📍 Open in Google Maps</a><a class="btn ghost" href="https://www.google.com/maps/dir/?api=1&amp;destination=25.1071462,55.2320431" target="_blank" rel="noopener">🧭 Directions</a></div></div>
 <div class="cta"><h3>Book your slot</h3><p>Pick a day and time that suits you — we confirm it and send a reference number.</p><div class="btnrow">{btn("/book","📅 Book an appointment")}</div></div></div>''')
 body+=f'''</main><footer><div class="wrap"><div>© 2026 {N}. All rights reserved.<div class="credit">Photos: Shixart1985 (CC BY 2.0), Kwamitsey (CC BY 4.0), Leeroy / StockSnap (CC0) via Wikimedia Commons.</div></div><div><a href="{APP}/book">Book online</a> · <a href="{APP}/c/login">Company login</a> · <a href="{APP}/signin">Staff sign-in</a></div></div></footer>'''
 og=f'<meta property="og:type" content="website"><meta property="og:site_name" content="{N}"><meta property="og:title" content="{e(TITLE)}"><meta property="og:description" content="{e(DESC)}"><meta property="og:url" content="{SITE}/"><meta property="og:image" content="{APP}/static/site/hero.jpg"><meta property="og:locale" content="en_AE"><meta name="twitter:card" content="summary_large_image">'
