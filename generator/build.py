@@ -1,6 +1,6 @@
 import json,sys,html,pathlib,datetime,qrcode
 OUT=pathlib.Path(sys.argv[1]); APP=sys.argv[2].rstrip('/'); SITE='https://znsauto.com'
-N='Z N S Auto Repairing LLC'; TEL='tel:+97145656967'; PH='971 4 5656967'
+N='Z N S Auto Repairing LLC'; TEL='tel:+971504401412'; PH='+971 50 440 1412'
 ADDR='Street 8, Al Quoz Industrial Area 4, Dubai, UAE'
 MAP='https://www.google.com/maps?cid=8366764388778373385'
 TITLE='Car Repair & Service in Al Quoz, Dubai | '+N
@@ -15,7 +15,7 @@ Q=[('Do I need to book?','Booking online gets you the slot you want. Walk-ins ar
 C1=['One login for the whole fleet — your office sees every car.','Live status of each car: in the workshop, waiting for parts, ready.','Invoices and totals per month with your TRN, ready for accounts.','Service history for every plate, so nothing gets missed.','Request a visit or a mobile job straight from the portal.']
 C2=['Every vehicle on the account and where it is right now','Jobs in the workshop and what is being done','Invoices, what is paid and what is still open','“Ask us to book a service” — pick a day and time']
 ld={'@context':'https://schema.org','@graph':[
- {'@type':'AutoRepair','@id':SITE+'/#garage','name':N,'url':SITE+'/','telephone':'+97145656967','image':APP+'/static/site/hero.jpg','description':DESC,
+ {'@type':'AutoRepair','@id':SITE+'/#garage','name':N,'url':SITE+'/','telephone':'+971504401412','image':APP+'/static/site/hero.jpg','description':DESC,
   'address':{'@type':'PostalAddress','streetAddress':'Street 8, Al Quoz Industrial Area 4','addressLocality':'Dubai','addressCountry':'AE'},
   'geo':{'@type':'GeoCoordinates','latitude':25.1071462,'longitude':55.2320431},'hasMap':MAP,'areaServed':{'@type':'City','name':'Dubai'},
   'openingHoursSpecification':[{'@type':'OpeningHoursSpecification','dayOfWeek':['Saturday','Sunday','Monday','Tuesday','Wednesday','Thursday'],'opens':'08:00','closes':'20:00'},{'@type':'OpeningHoursSpecification','dayOfWeek':'Friday','opens':'14:00','closes':'20:00'}],
